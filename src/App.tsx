@@ -14,6 +14,64 @@ const techStack = [
   "GitHub Actions",
 ];
 
+const workExperience = [
+  {
+    role: "Software Engineer",
+    company: "SEEK",
+    period:
+      "September 2026 - Present (role affected by company downsizing; over 100 roles were cut in the department)",
+    summary:
+      "Contributed to the development and integration of the system's authentication and login functionality using Auth0.",
+    highlights: [
+      "Migrated Auth0 Classic Login to Advanced Customization Universal Login.",
+      "Migrated release management from Semantic Release to Changesets.",
+    ],
+  },
+  {
+    role: "Software Engineer",
+    company: "Marketnode",
+    period: "November 2025 - September 2026",
+    summary:
+      "Contributed to the development of a system that enables users to perform trades, minting, and burn tokens.",
+    highlights: [
+      "Improved code paths that could lead to out-of-memory issues.",
+      "Migrated AWS SQS integrations to Azure Service Bus.",
+      "Contributed to Fireblocks webhook implementation.",
+    ],
+  },
+  {
+    role: "Software Engineer II",
+    company: "Carro",
+    period: "January 2022 - August 2025",
+    summary:
+      "Built in-house systems that enable agents and consumers to sell cars through direct selling or auctions and book inspection appointments.",
+    highlights: [
+      "Built selling, auction, and vehicle inspection workflows.",
+      "Integrated Firebase and Lark notifications for mobile and workplace apps.",
+      "Participated in transforming a project into a microservices architecture.",
+      "Automated build, test, and deployment workflows with CI/CD and Docker.",
+    ],
+  },
+  {
+    role: "Web Developer",
+    company: "Ionnex",
+    period: "November 2020 - October 2021",
+    summary:
+      "Developed a gaming top-up platform for titles such as PUBG and Mobile Legends for a telecom company.",
+    highlights: [
+      "Integrated third-party APIs for a gaming top-up platform.",
+      "Maintained backend testing coverage and improved frontend features.",
+    ],
+  },
+  {
+    role: "Junior Developer",
+    company: "Axstarzy",
+    period: "May 2020 - November 2020",
+    summary:
+      "Participated in the development of a transaction management system.",
+  },
+];
+
 function App() {
   return (
     <main className="min-h-screen p-10">
@@ -33,6 +91,33 @@ function App() {
                 with exposure to different business environments, technologies,
                 and software development practices.
               </p>
+            </section>
+            <section
+              aria-labelledby="work-experience-heading"
+              className="space-y-4"
+            >
+              <h3 className="font-semibold" id="work-experience-heading">
+                Work Experience
+              </h3>
+              <div className="space-y-5">
+                {workExperience.map((experience) => (
+                  <article
+                    className="border-l border-primary-border pl-4"
+                    key={`${experience.company}-${experience.period}`}
+                  >
+                    <h4 className="font-medium">{experience.role}</h4>
+                    <p>{experience.company}</p>
+                    <p className="text-sm">{experience.period}</p>
+                    <p className="mt-2 text-sm">{experience.summary}</p>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                      {experience.highlights &&
+                        experience.highlights.map((highlight) => (
+                          <li key={highlight}>{highlight}</li>
+                        ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
             </section>
             <section aria-labelledby="tech-stack-heading" className="space-y-3">
               <h3 className="font-semibold" id="tech-stack-heading">
