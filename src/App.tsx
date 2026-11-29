@@ -1,3 +1,20 @@
+import {
+  Card,
+  Collapse,
+  Col,
+  ConfigProvider,
+  Layout,
+  Row,
+  Space,
+  Tag,
+  Typography,
+} from "antd";
+import { antdTheme } from "./theme/colors";
+import "./App.css";
+
+const { Content } = Layout;
+const { Paragraph, Text, Title } = Typography;
+
 const techStack = [
   "Node.js",
   "ReactJS",
@@ -14,74 +31,108 @@ const techStack = [
   "GitHub Actions",
 ];
 
+const sideProjectItems = [
+  {
+    key: "food-spinner",
+    label: "Food Spinner",
+    children: <Text>URL: add later</Text>,
+  },
+  {
+    key: "interview-questions",
+    label: "Interview question tested",
+    children: <Text>URL: add later</Text>,
+  },
+];
+
 function App() {
   return (
-    <main className="min-h-screen p-10">
-      <div className="min-h-[calc(100vh-5rem)] break-words rounded-lg border-3 border-primary-border bg-white p-6">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(14rem,1fr)]">
-          <section aria-labelledby="profile-heading" className="space-y-8">
-            <h2 className="text-xl font-semibold" id="profile-heading">
-              Chiang Jia Qi
-            </h2>
-            <section aria-labelledby="experience-heading" className="space-y-2">
-              <h3 className="font-semibold" id="experience-heading">
-                Fullstack Software Engineer
-              </h3>
-              <p>
-                5 years of software development experience across diverse
-                industries, including vendor services, automotive, and fintech,
-                with exposure to different business environments, technologies,
-                and software development practices.
-              </p>
-            </section>
-            <section aria-labelledby="tech-stack-heading" className="space-y-3">
-              <h3 className="font-semibold" id="tech-stack-heading">
-                Tech stack
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {techStack.map((technology) => (
-                  <li
-                    className="rounded-full bg-primary-background px-3 py-1 text-sm"
-                    key={technology}
+    <ConfigProvider theme={antdTheme}>
+      <Layout className="portfolio-layout">
+        <Content className="portfolio-content">
+          <Card className="portfolio-card">
+            <Row gutter={[32, 32]}>
+              <Col md={16} xs={24}>
+                <Space
+                  align="start"
+                  className="profile-sections"
+                  orientation="vertical"
+                  size={24}
+                >
+                  <section
+                    aria-labelledby="profile-heading"
+                    className="profile-block"
                   >
-                    {technology}
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section aria-labelledby="language-heading" className="space-y-2">
-              <h3 className="font-semibold" id="language-heading">
-                Language
-              </h3>
-              <p>English, Chinese, Malay</p>
-            </section>
-            <section aria-labelledby="education-heading" className="space-y-2">
-              <h3 className="font-semibold" id="education-heading">
-                Education
-              </h3>
-              <p>Bachelor of Science (HONS) Actuarial Science</p>
-            </section>
-          </section>
-          <aside aria-labelledby="side-chore-heading" className="space-y-4">
-            <h2 className="text-xl font-semibold" id="side-chore-heading">
-              Side Projects
-            </h2>
-            <details className="rounded-lg border border-primary-border bg-primary-background p-5">
-              <summary className="cursor-pointer font-medium">
-                Food Spinner
-              </summary>
-              <p className="mt-3 text-sm">URL: add later</p>
-            </details>
-            <details className="rounded-lg border border-primary-border bg-primary-background p-5">
-              <summary className="cursor-pointer font-medium">
-                Interview question tested
-              </summary>
-              <p className="mt-3 text-sm">URL: add later</p>
-            </details>
-          </aside>
-        </div>
-      </div>
-    </main>
+                    <Title id="profile-heading" level={2}>
+                      Chiang Jia Qi
+                    </Title>
+                  </section>
+                  <section
+                    aria-labelledby="experience-heading"
+                    className="profile-block"
+                  >
+                    <Title id="experience-heading" level={4}>
+                      Fullstack Software Engineer
+                    </Title>
+                    <Paragraph>
+                      5 years of software development experience across diverse
+                      industries, including vendor services, automotive, and
+                      fintech, with exposure to different business environments,
+                      technologies, and software development practices.
+                    </Paragraph>
+                  </section>
+                  <section
+                    aria-labelledby="tech-stack-heading"
+                    className="profile-block"
+                  >
+                    <Title id="tech-stack-heading" level={4}>
+                      Tech stack
+                    </Title>
+                    <Space className="tech-stack" size={[8, 8]} wrap>
+                      {techStack.map((technology) => (
+                        <Tag className="technology-tag" key={technology}>
+                          {technology}
+                        </Tag>
+                      ))}
+                    </Space>
+                  </section>
+                  <section
+                    aria-labelledby="language-heading"
+                    className="profile-block"
+                  >
+                    <Title id="language-heading" level={4}>
+                      Language
+                    </Title>
+                    <Paragraph>English, Chinese, Malay</Paragraph>
+                  </section>
+                  <section
+                    aria-labelledby="education-heading"
+                    className="profile-block"
+                  >
+                    <Title id="education-heading" level={4}>
+                      Education
+                    </Title>
+                    <Paragraph>
+                      Bachelor of Science (HONS) Actuarial Science
+                    </Paragraph>
+                  </section>
+                </Space>
+              </Col>
+              <Col md={8} xs={24}>
+                <aside
+                  aria-labelledby="side-projects-heading"
+                  className="side-projects"
+                >
+                  <Title id="side-projects-heading" level={4}>
+                    Side Projects
+                  </Title>
+                  <Collapse items={sideProjectItems} />
+                </aside>
+              </Col>
+            </Row>
+          </Card>
+        </Content>
+      </Layout>
+    </ConfigProvider>
   );
 }
 

@@ -12,12 +12,12 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "antd": "^6.7.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -28,7 +28,6 @@
     "globals": "^17.13.0",
     "husky": "^9.1.7",
     "prettier": "^3.10.1",
-    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.6"
