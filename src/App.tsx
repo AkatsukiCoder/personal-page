@@ -7,10 +7,11 @@ import {
   Row,
   Space,
   Tag,
+  Timeline,
   Typography,
 } from "antd";
 import "./App.css";
-import { antdTheme } from "./theme/colors";
+import { antdTheme, colors } from "./theme/colors";
 
 const { Content } = Layout;
 const { Paragraph, Text, Title } = Typography;
@@ -102,17 +103,39 @@ const workExperience = [
   },
 ];
 
+const workExperienceItems = workExperience.map((experience) => ({
+  color: colors.primary,
+  key: `${experience.company}-${experience.period}`,
+  content: (
+    <div className="experience-item">
+      <Text strong>{experience.role}</Text>
+      <Text>Company: {experience.company}</Text>
+      <Text>{experience.period}</Text>
+      <Paragraph>{experience.summary}</Paragraph>
+      {experience.highlights && (
+        <ul className="experience-highlights">
+          {experience.highlights.map((highlight) => (
+            <li key={highlight}>
+              <Text>{highlight}</Text>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  ),
+}));
+
 function App() {
   return (
     <ConfigProvider theme={antdTheme}>
       <Layout className="portfolio-layout">
-        <Content className="portfolio-content">
+        <Content className="portfolio-content w-100">
           <Card className="portfolio-card">
             <Row gutter={[32, 32]}>
               <Col md={16} xs={24}>
                 <Space
                   align="start"
-                  className="profile-sections"
+                  className="w-100"
                   orientation="vertical"
                   size={24}
                 >
@@ -138,25 +161,18 @@ function App() {
                       technologies, and software development practices.
                     </Paragraph>
                   </section>
-                  {workExperience.map((experience) => (
-                    <section
-                      aria-labelledby="experience-heading"
-                      className="profile-block"
-                      className="border-l border-primary-border pl-4"
-                      key={`${experience.company}-${experience.period}`}
-                    >
-                      <h4 className="font-medium">{experience.role}</h4>
-                      <p>{experience.company}</p>
-                      <p className="text-sm">{experience.period}</p>
-                      <p className="mt-2 text-sm">{experience.summary}</p>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-                        {experience.highlights &&
-                          experience.highlights.map((highlight) => (
-                            <li key={highlight}>{highlight}</li>
-                          ))}
-                      </ul>
-                    </section>
-                  ))}
+                  <section
+                    aria-labelledby="work-experience-heading"
+                    className="profile-block"
+                  >
+                    <Title id="work-experience-heading" level={4}>
+                      Work experience
+                    </Title>
+                    <Timeline
+                      className="work-experience-timeline"
+                      items={workExperienceItems}
+                    />
+                  </section>
                   <section
                     aria-labelledby="tech-stack-heading"
                     className="profile-block"
@@ -166,9 +182,7 @@ function App() {
                     </Title>
                     <Space className="tech-stack" size={[8, 8]} wrap>
                       {techStack.map((technology) => (
-                        <Tag className="technology-tag" key={technology}>
-                          {technology}
-                        </Tag>
+                        <Tag key={technology}>{technology}</Tag>
                       ))}
                     </Space>
                   </section>

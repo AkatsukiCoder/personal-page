@@ -3,7 +3,6 @@
 }
 
 .portfolio-content {
-  width: 100%;
   padding: 40px;
 }
 
@@ -16,22 +15,18 @@
   padding: 24px;
 }
 
-.profile-sections {
-  width: 100%;
-}
-
-.profile-block {
+.profile-block,
+.experience-item {
   display: grid;
   gap: 8px;
 }
 
-.profile-block .ant-typography {
-  margin: 0;
+.experience-highlights {
+  margin-top: 0;
 }
 
-.technology-tag {
-  margin-inline-end: 0;
-  border: 0;
+.profile-block .ant-typography {
+  margin: 0;
 }
 
 @media (max-width: 576px) {
