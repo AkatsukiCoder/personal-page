@@ -1,18 +1,9 @@
-.portfolio-layout {
-  min-height: 100vh;
-}
-
 .portfolio-content {
   padding: 40px;
 }
 
 .portfolio-card {
-  min-height: calc(100vh - 80px);
   border-width: 3px;
-}
-
-.portfolio-card > .ant-card-body {
-  padding: 24px;
 }
 
 .profile-block,
@@ -21,8 +12,9 @@
   gap: 8px;
 }
 
-.experience-highlights {
-  margin-top: 0;
+.experience-details {
+  display: grid;
+  padding-inline-start: 1rem;
 }
 
 .profile-block .ant-typography {
@@ -32,10 +24,6 @@
 @media (max-width: 576px) {
   .portfolio-content {
     padding: 20px;
-  }
-
-  .portfolio-card {
-    min-height: calc(100vh - 40px);
   }
 
   .portfolio-card > .ant-card-body {
