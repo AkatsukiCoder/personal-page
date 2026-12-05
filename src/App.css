@@ -13,6 +13,10 @@
   gap: 8px;
 }
 
+.tech-stack .tech-stack-tag {
+  white-space: normal;
+}
+
 .profile-header {
   margin-bottom: 24px;
 }
