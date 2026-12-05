@@ -1,8 +1,9 @@
 import { Timeline, Typography } from "antd";
 import { workExperience } from "../data/portfolio";
 import { colors } from "../theme/colors";
+import TitleDetailSection from "./TitleDetailSection";
 
-const { Paragraph, Text, Title } = Typography;
+const { Paragraph, Text } = Typography;
 
 function WorkExperienceTimeline() {
   const items = workExperience.map((experience) => ({
@@ -30,15 +31,9 @@ function WorkExperienceTimeline() {
   }));
 
   return (
-    <section
-      aria-labelledby="work-experience-heading"
-      className="profile-block"
-    >
-      <Title id="work-experience-heading" level={4}>
-        Work experience
-      </Title>
+    <TitleDetailSection title="Work experience">
       <Timeline className="work-experience-timeline" items={items} />
-    </section>
+    </TitleDetailSection>
   );
 }
 

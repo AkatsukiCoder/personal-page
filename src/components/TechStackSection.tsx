@@ -1,20 +1,36 @@
 import { Space, Tag, Typography } from "antd";
 import { techStack } from "../data/portfolio";
+import TitleDetailSection from "./TitleDetailSection";
 
-const { Title } = Typography;
+const { Text } = Typography;
 
 function TechStackSection() {
   return (
-    <section aria-labelledby="tech-stack-heading" className="profile-block">
-      <Title id="tech-stack-heading" level={4}>
-        Tech stack
-      </Title>
-      <Space className="tech-stack" size={[8, 8]} wrap>
-        {techStack.map((technology) => (
-          <Tag key={technology}>{technology}</Tag>
+    <TitleDetailSection title="Tech stack">
+      <Space className="tech-stack" orientation="vertical" size={12}>
+        {techStack.map(({ category, technologies }) => (
+          <div key={category}>
+            <Text strong>{category}</Text>
+            <Space size={[8, 8]} wrap>
+              {technologies.map((technology) => {
+                const name =
+                  typeof technology === "string" ? technology : technology.name;
+                const experience =
+                  typeof technology === "string"
+                    ? undefined
+                    : technology.experience;
+
+                return (
+                  <Tag key={name}>
+                    {experience ? `${name} (${experience})` : name}
+                  </Tag>
+                );
+              })}
+            </Space>
+          </div>
         ))}
       </Space>
-    </section>
+    </TitleDetailSection>
   );
 }
 

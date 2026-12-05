@@ -12,8 +12,22 @@ export interface SideProject {
   url: string;
 }
 
+type TechStackItem =
+  | string
+  | {
+      name: string;
+      experience: string;
+    };
+
+interface TechStackGroup {
+  category: string;
+  technologies: TechStackItem[];
+}
+
 export const profile = {
   name: "Chiang Jia Qi",
+  email: "jqchiang0830@gmail.com",
+  location: "Kuala Lumpur, Malaysia",
   role: "Fullstack Software Engineer",
   summary:
     "5 years of software development experience across diverse industries, including vendor services, automotive, and fintech, with exposure to different business environments, technologies, and software development practices.",
@@ -21,30 +35,48 @@ export const profile = {
   education: "Bachelor of Science (HONS) Actuarial Science",
 };
 
-export const techStack = [
-  "Node.js",
-  "ReactJS",
-  "TypeScript",
-  "PostgreSQL",
-  "GraphQL",
-  "REST API",
-  "Redis",
-  "AWS SNS/SQS",
-  "Azure Service Bus",
-  "MySQL",
-  "Docker",
-  "Agent.md",
-  "GitHub Actions",
-  "datadog",
-  "Auth0",
-  "Jest",
-  "Vitest",
-  "PHP",
-  "Laravel",
-  "Firebase",
-  "Lark",
-  "Next.js",
-  "TailwindCSS",
+export const techStack: TechStackGroup[] = [
+  {
+    category: "Frontend",
+    technologies: [
+      "ReactJS",
+      "Next.js",
+      "TypeScript",
+      "TailwindCSS",
+      "Storybook",
+    ],
+  },
+  {
+    category: "Backend & APIs",
+    technologies: [
+      "Node.js",
+      "PHP",
+      "Laravel",
+      "GraphQL",
+      "REST API",
+      { name: "Java", experience: "less than 1 year experience" },
+      { name: "Spring Boot", experience: "less than 1 year experience" },
+    ],
+  },
+  {
+    category: "Data & Storage",
+    technologies: ["PostgreSQL", "MySQL", "Redis"],
+  },
+  {
+    category: "Cloud & Infrastructure",
+    technologies: ["Docker", "AWS", "Azure", "datadog", "Auth0"],
+  },
+  {
+    category: "Build & CI/CD",
+    technologies: [
+      "GitHub Actions",
+      { name: "Maven", experience: "less than 1 year experience" },
+    ],
+  },
+  {
+    category: "Testing & Tools",
+    technologies: ["Jest", "Vitest", "Agent.md"],
+  },
 ];
 
 export const workExperience: WorkExperience[] = [

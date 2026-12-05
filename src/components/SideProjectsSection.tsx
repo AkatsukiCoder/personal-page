@@ -1,7 +1,8 @@
 import { Collapse, Typography } from "antd";
 import { sideProjects } from "../data/portfolio";
+import TitleDetailSection from "./TitleDetailSection";
 
-const { Text, Title } = Typography;
+const { Text } = Typography;
 
 function SideProjectsSection() {
   const items = sideProjects.map((project) => ({
@@ -11,15 +12,9 @@ function SideProjectsSection() {
   }));
 
   return (
-    <aside
-      aria-labelledby="side-projects-heading"
-      className="profile-block side-projects"
-    >
-      <Title id="side-projects-heading" level={4}>
-        Side Projects
-      </Title>
+    <TitleDetailSection title="Side Projects">
       <Collapse items={items} />
-    </aside>
+    </TitleDetailSection>
   );
 }
 
