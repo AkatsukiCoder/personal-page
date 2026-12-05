@@ -1,3 +1,5 @@
+"use client";
+
 import { EnvironmentOutlined, MailOutlined } from "@ant-design/icons";
 import {
   Card,
@@ -8,7 +10,6 @@ import {
   Space,
   Typography,
 } from "antd";
-import "./App.css";
 import ProfessionalSummary from "./components/ProfessionalSummary";
 import SideProjectsSection from "./components/SideProjectsSection";
 import TechStackSection from "./components/TechStackSection";

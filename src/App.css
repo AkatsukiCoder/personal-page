@@ -22,9 +22,9 @@
   gap: 6px;
 }
 
-.profile-header .profile-email,
-.profile-header .profile-email:hover,
-.profile-header .profile-email:focus {
+.profile-header a.profile-email,
+.profile-header a.profile-email:hover,
+.profile-header a.profile-email:focus {
   color: #000;
   font-weight: 600;
   text-decoration: underline;
