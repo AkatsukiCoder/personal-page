@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: `${profile.name} | ${profile.role}`,
   description: profile.summary,
   icons: {
-    icon: "/favicon.png",
+    icon: "/hat-girl.png",
   },
 };
 

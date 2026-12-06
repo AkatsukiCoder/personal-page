@@ -1,0 +1,9 @@
+.git
+.next
+/AGENTS.md
+node_modules
+out
+*.log
+*.tsbuildinfo
+.env*
+!.env.example

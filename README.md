@@ -20,3 +20,10 @@ pnpm start
 ```
 
 Run `pnpm format` to format the project.
+
+## Docker
+
+```sh
+docker compose up -d --build
+docker compose down
+```
