@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Test and typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build dependencies image
+        id: ci-image
+        run: docker build --target deps --tag jq-portfolio-ci .
+
+      - name: Run typecheck
+        if: always() && steps.ci-image.outcome == 'success'
+        run: docker run --rm --volume "$GITHUB_WORKSPACE:/app/workspace" --workdir /app/workspace jq-portfolio-ci sh -c 'PATH="/app/node_modules/.bin:$PATH" pnpm typecheck'
+
+      - name: Run tests
+        if: always() && steps.ci-image.outcome == 'success'
+        run: docker run --rm --volume "$GITHUB_WORKSPACE:/app/workspace" --workdir /app/workspace jq-portfolio-ci sh -c 'PATH="/app/node_modules/.bin:$PATH" pnpm test'
