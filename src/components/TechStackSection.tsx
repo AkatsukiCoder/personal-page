@@ -4,29 +4,34 @@ import TitleDetailSection from "./TitleDetailSection";
 
 const { Text } = Typography;
 
+function renderTechnologyTags(technologies: string[]) {
+  return technologies.map((technology) => (
+    <Tag className="tech-stack-tag" key={technology}>
+      {technology}
+    </Tag>
+  ));
+}
+
 function TechStackSection() {
   return (
     <TitleDetailSection title="Tech stack">
       <Space orientation="vertical" size={12}>
-        {techStack.map(({ category, technologies }) => (
-          <div key={category}>
+        {techStack.map(({ category, technologies, secondaryTechnologies }) => (
+          <div className="tech-stack-category" key={category}>
             <Text strong>{category}</Text>
             <Space className="tech-stack" size={[8, 8]} wrap>
-              {technologies.map((technology) => {
-                const name =
-                  typeof technology === "string" ? technology : technology.name;
-                const experience =
-                  typeof technology === "string"
-                    ? undefined
-                    : technology.experience;
-
-                return (
-                  <Tag className="tech-stack-tag" key={name}>
-                    {experience ? `${name} (${experience})` : name}
-                  </Tag>
-                );
-              })}
+              {renderTechnologyTags(technologies)}
             </Space>
+            {secondaryTechnologies && (
+              <div className="tech-stack-subcategory">
+                <Text className="tech-stack-subcategory-title" type="secondary">
+                  Secondary skill
+                </Text>
+                <Space className="tech-stack" size={[8, 8]} wrap>
+                  {renderTechnologyTags(secondaryTechnologies)}
+                </Space>
+              </div>
+            )}
           </div>
         ))}
       </Space>

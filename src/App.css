@@ -13,6 +13,24 @@
   gap: 8px;
 }
 
+.tech-stack-category {
+  display: grid;
+  gap: 8px;
+}
+
+.tech-stack-subcategory {
+  display: grid;
+  gap: 4px;
+  border-inline-start: 2px solid #d9dcdf;
+  padding-inline-start: 8px;
+}
+
+.tech-stack-subcategory-title {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
 .tech-stack .tech-stack-tag {
   white-space: normal;
 }

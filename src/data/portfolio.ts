@@ -12,16 +12,10 @@ export interface SideProject {
   url: string;
 }
 
-type TechStackItem =
-  | string
-  | {
-      name: string;
-      experience: string;
-    };
-
 interface TechStackGroup {
   category: string;
-  technologies: TechStackItem[];
+  technologies: string[];
+  secondaryTechnologies?: string[];
 }
 
 export const profile = {
@@ -48,15 +42,8 @@ export const techStack: TechStackGroup[] = [
   },
   {
     category: "Backend & APIs",
-    technologies: [
-      "Node.js",
-      "PHP",
-      "Laravel",
-      "GraphQL",
-      "REST API",
-      { name: "Java", experience: "less than 1 year experience" },
-      { name: "Spring Boot", experience: "less than 1 year experience" },
-    ],
+    technologies: ["Node.js", "PHP", "Laravel", "GraphQL", "REST API"],
+    secondaryTechnologies: ["Java", "Spring Boot"],
   },
   {
     category: "Data & Storage",
@@ -68,10 +55,8 @@ export const techStack: TechStackGroup[] = [
   },
   {
     category: "Build & CI/CD",
-    technologies: [
-      "GitHub Actions",
-      { name: "Maven", experience: "less than 1 year experience" },
-    ],
+    technologies: ["GitHub Actions"],
+    secondaryTechnologies: ["Maven"],
   },
   {
     category: "Testing & Tools",
